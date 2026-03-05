@@ -1,0 +1,324 @@
+{
+  "_metadata": {
+    "telescope": "HST",
+    "calibration_system": "VEGAMAG (Vega = 0 mag at all wavelengths)",
+    "aperture": "infinite aperture (radius ≥ 6 arcsec)",
+    "reference_epoch": "MJD 55008 (2009-06-26); time-dependent sensitivity loss is ~0.1-0.2%/year",
+    "sources": {
+      "WFC3_UVIS": "STScI ISR 2021-04 (Calamida et al. 2022); 2020 solution, UVIS1 chip",
+      "WFC3_IR":   "STScI ISR 2024-13; 2024 time-dependent solution",
+      "ACS_WFC":   "Bohlin 2016 (ACS ISR 2016-03); representative 2016 epoch",
+      "url_wfc3":  "https://www.stsci.edu/hst/instrumentation/wfc3/data-analysis/photometric-calibration",
+      "url_acs":   "https://www.stsci.edu/hst/instrumentation/acs/data-analysis/zeropoints"
+    },
+    "note": "ZP values are for VEGAMAG system. For precise time-dependent ZP, use PHOTFLAM keyword in image header or STScI online calculators."
+  },
+
+  "Instruments": {
+
+    "WFC3_UVIS": {
+      "_description": "Wide Field Camera 3, UV/Optical channel. CCD detector, wavelength range 200–1000 nm. Two chips (UVIS1, UVIS2). ZP values below are for UVIS1.",
+      "_pixel_scale_arcsec": 0.04,
+
+      "F218W": {
+        "zeropoint": 21.27,
+        "wavelength_nm": 223,
+        "bandwidth_nm": 12.9,
+        "type": "medium",
+        "description": "Far-UV, hot white dwarfs and young stellar populations."
+      },
+      "F225W": {
+        "zeropoint": 22.43,
+        "wavelength_nm": 237,
+        "bandwidth_nm": 17.7,
+        "type": "wide",
+        "description": "UV, OB associations and young massive stars."
+      },
+      "F275W": {
+        "zeropoint": 22.68,
+        "wavelength_nm": 271,
+        "bandwidth_nm": 16.4,
+        "type": "wide",
+        "description": "Near-UV, equivalent to Johnson U, traces hot main sequence stars."
+      },
+      "F336W": {
+        "zeropoint": 23.53,
+        "wavelength_nm": 335,
+        "bandwidth_nm": 15.8,
+        "type": "wide",
+        "description": "U-band equivalent, useful for blue horizontal branch stars."
+      },
+      "F390W": {
+        "zeropoint": 25.17,
+        "wavelength_nm": 392,
+        "bandwidth_nm": 29.1,
+        "type": "wide",
+        "description": "Ca H+K region, traces cool supergiant absorption features."
+      },
+      "F438W": {
+        "zeropoint": 25.00,
+        "wavelength_nm": 433,
+        "bandwidth_nm": 19.7,
+        "type": "wide",
+        "description": "B-band equivalent. Standard blue channel for stellar CMD work. ZP corrected to 2020 calibration (previously 24.82 was wrong)."
+      },
+      "F475W": {
+        "zeropoint": 25.81,
+        "wavelength_nm": 477,
+        "bandwidth_nm": 42.1,
+        "type": "wide",
+        "description": "SDSS g-band equivalent, broad blue filter."
+      },
+      "F547M": {
+        "zeropoint": 24.76,
+        "wavelength_nm": 545,
+        "bandwidth_nm": 20.6,
+        "type": "medium",
+        "description": "Strömgren y-band analog, avoids strong emission lines."
+      },
+      "F555W": {
+        "zeropoint": 25.84,
+        "wavelength_nm": 531,
+        "bandwidth_nm": 51.7,
+        "type": "wide",
+        "description": "V-band equivalent, standard optical filter for stellar photometry."
+      },
+      "F606W": {
+        "zeropoint": 26.00,
+        "wavelength_nm": 589,
+        "bandwidth_nm": 65.7,
+        "type": "wide",
+        "description": "Broad V-band, highest sensitivity UVIS filter for faint sources."
+      },
+      "F625W": {
+        "zeropoint": 25.37,
+        "wavelength_nm": 624,
+        "bandwidth_nm": 45.1,
+        "type": "wide",
+        "description": "SDSS r-band equivalent."
+      },
+      "F656N": {
+        "zeropoint": 19.84,
+        "wavelength_nm": 656,
+        "bandwidth_nm": 4.2,
+        "type": "narrow",
+        "description": "Hα emission line, ionized gas and HII regions."
+      },
+      "F658N": {
+        "zeropoint": 20.67,
+        "wavelength_nm": 658,
+        "bandwidth_nm": 14.9,
+        "type": "narrow",
+        "description": "[NII] 6584Å emission line, metallicity diagnostics."
+      },
+      "F775W": {
+        "zeropoint": 24.48,
+        "wavelength_nm": 765,
+        "bandwidth_nm": 41.9,
+        "type": "wide",
+        "description": "SDSS i-band equivalent."
+      },
+      "F814W": {
+        "zeropoint": 24.70,
+        "wavelength_nm": 804,
+        "bandwidth_nm": 66.7,
+        "type": "wide",
+        "description": "Wide I-band, standard red channel for stellar CMD work. Sensitive to red giants (RGB tip). ZP updated to 2020 calibration."
+      },
+      "F850LP": {
+        "zeropoint": 23.33,
+        "wavelength_nm": 918,
+        "bandwidth_nm": 47.1,
+        "type": "long-pass",
+        "description": "z-band equivalent, SDSS z overlap, near-IR edge of UVIS."
+      }
+    },
+
+    "WFC3_IR": {
+      "_description": "Wide Field Camera 3, Near-Infrared channel. HgCdTe detector, wavelength range 850–1700 nm. Single chip. ZP values from 2024 STScI calibration.",
+      "_pixel_scale_arcsec": 0.13,
+      "_note": "Time-dependent sensitivity loss: ~0.12%/year in F105W, ~0.06%/year in F160W. Apply correction for observations taken significantly after MJD 55008.",
+
+      "F098M": {
+        "zeropoint": 25.09,
+        "wavelength_nm": 986,
+        "bandwidth_nm": 50.1,
+        "type": "medium",
+        "description": "Y-band medium filter, minimizes thermal background contamination."
+      },
+      "F105W": {
+        "zeropoint": 25.60,
+        "wavelength_nm": 1055,
+        "bandwidth_nm": 84.6,
+        "type": "wide",
+        "description": "Y-band (1 micron), wide filter. Useful for photometric redshifts and high-z galaxies."
+      },
+      "F110W": {
+        "zeropoint": 26.05,
+        "wavelength_nm": 1153,
+        "bandwidth_nm": 142.8,
+        "type": "wide",
+        "description": "Broad YJ-band, highest throughput IR filter. Covers Y+J bands."
+      },
+      "F125W": {
+        "zeropoint": 25.31,
+        "wavelength_nm": 1249,
+        "bandwidth_nm": 86.6,
+        "type": "wide",
+        "description": "J-band (1.25 micron). Standard near-IR filter for stellar photometry and deep surveys (e.g., CANDELS, CLASH)."
+      },
+      "F127M": {
+        "zeropoint": 23.65,
+        "wavelength_nm": 1274,
+        "bandwidth_nm": 24.9,
+        "type": "medium",
+        "description": "J-band medium, avoids OH sky emission lines."
+      },
+      "F139M": {
+        "zeropoint": 23.37,
+        "wavelength_nm": 1384,
+        "bandwidth_nm": 27.8,
+        "type": "medium",
+        "description": "JH gap medium filter, useful for water absorption studies."
+      },
+      "F140W": {
+        "zeropoint": 25.36,
+        "wavelength_nm": 1392,
+        "bandwidth_nm": 113.2,
+        "type": "wide",
+        "description": "JH-band wide, covers J+H bands. Efficient for faint source detection. Used in 3D-HST survey."
+      },
+      "F153M": {
+        "zeropoint": 23.17,
+        "wavelength_nm": 1532,
+        "bandwidth_nm": 37.9,
+        "type": "medium",
+        "description": "H-band medium, avoids telluric contamination."
+      },
+      "F160W": {
+        "zeropoint": 24.67,
+        "wavelength_nm": 1537,
+        "bandwidth_nm": 82.6,
+        "type": "wide",
+        "description": "H-band (1.6 micron). The most widely-used HST IR filter. Standard for deep field programs (HUDF, CANDELS, HFF). Traces old stellar mass. Pivot wavelength 15369 Å. 2024 calibration ZP."
+      },
+      "F164N": {
+        "zeropoint": 21.49,
+        "wavelength_nm": 1640,
+        "bandwidth_nm": 70.0,
+        "type": "narrow",
+        "description": "[FeII] 1.644 micron emission line, shocked gas and SNR studies."
+      },
+      "F167N": {
+        "zeropoint": 21.56,
+        "wavelength_nm": 1664,
+        "bandwidth_nm": 64.5,
+        "type": "narrow",
+        "description": "H-band narrow continuum, reference band for [FeII] line studies."
+      }
+    },
+
+    "ACS_WFC": {
+      "_description": "Advanced Camera for Surveys, Wide Field Channel. CCD detector, wavelength range 350–1100 nm. Two chips (WFC1, WFC2). ZP values from Bohlin 2016 (ISR 2016-03), representative 2016 epoch. Use https://acszeropoints.stsci.edu/ for precise time-dependent values.",
+      "_pixel_scale_arcsec": 0.05,
+      "_note": "Sensitivity declines ~0.06%/year post-SM4 (2009). For observations >5 years from 2016, apply time correction using ACS Zeropoints Calculator.",
+
+      "F435W": {
+        "zeropoint": 25.68,
+        "wavelength_nm": 430,
+        "bandwidth_nm": 83.5,
+        "type": "wide",
+        "description": "B-band equivalent on ACS, closest to Johnson B."
+      },
+      "F475W": {
+        "zeropoint": 26.06,
+        "wavelength_nm": 472,
+        "bandwidth_nm": 144.7,
+        "type": "wide",
+        "description": "SDSS g-band equivalent, broad blue filter."
+      },
+      "F555W": {
+        "zeropoint": 25.72,
+        "wavelength_nm": 536,
+        "bandwidth_nm": 122.7,
+        "type": "wide",
+        "description": "V-band equivalent on ACS."
+      },
+      "F606W": {
+        "zeropoint": 26.40,
+        "wavelength_nm": 592,
+        "bandwidth_nm": 231.7,
+        "type": "wide",
+        "description": "Broad V-band, most sensitive ACS filter. Widely used in HST surveys."
+      },
+      "F625W": {
+        "zeropoint": 25.91,
+        "wavelength_nm": 631,
+        "bandwidth_nm": 141.7,
+        "type": "wide",
+        "description": "SDSS r-band equivalent."
+      },
+      "F658N": {
+        "zeropoint": 22.35,
+        "wavelength_nm": 658,
+        "bandwidth_nm": 7.5,
+        "type": "narrow",
+        "description": "Hα+[NII] narrow band, ionized nebulae and planetary nebulae."
+      },
+      "F775W": {
+        "zeropoint": 25.27,
+        "wavelength_nm": 771,
+        "bandwidth_nm": 149.8,
+        "type": "wide",
+        "description": "SDSS i-band equivalent on ACS."
+      },
+      "F814W": {
+        "zeropoint": 25.94,
+        "wavelength_nm": 806,
+        "bandwidth_nm": 240.7,
+        "type": "wide",
+        "description": "I-band on ACS, slightly different ZP from WFC3/UVIS. Classic filter for HST stellar population studies."
+      },
+      "F850LP": {
+        "zeropoint": 24.86,
+        "wavelength_nm": 911,
+        "bandwidth_nm": 165.5,
+        "type": "long-pass",
+        "description": "z-band on ACS, SDSS z overlap. Useful for red stellar populations and high-z objects."
+      }
+    }
+  },
+
+  "Processing_Rules": {
+    "Photometry": {
+      "aperture_radius_pixels": 4.0,
+      "sigma_clipping": 3.0,
+      "fwhm_pixels": 3.0,
+      "detection_threshold_sigma": 5.0,
+      "formula": "mag = -2.5 * log10(flux_in_electrons_per_sec) + zp",
+      "magnitude_system": "VEGAMAG",
+      "note": "ZP (zeropoint) MUST be looked up from this ontology for the selected instrument+filter. Never guess or approximate. For WFC3_IR F160W use zp=24.67."
+    },
+    "CMD": {
+      "cross_match_radius_pixels": 3.0,
+      "standard_pairs": [
+        {"blue": "F438W", "red": "F814W", "color_label": "F438W-F814W", "instrument": "WFC3_UVIS", "description": "B-I CMD, excellent for separating MS/RGB/HB in star clusters"},
+        {"blue": "F275W", "red": "F814W", "color_label": "F275W-F814W", "instrument": "WFC3_UVIS", "description": "UV-I CMD, sensitive to metallicity and multiple populations in globular clusters"},
+        {"blue": "F110W", "red": "F160W", "color_label": "F110W-F160W", "instrument": "WFC3_IR",   "description": "J-H near-IR CMD, penetrates dust, useful for embedded clusters and galactic center"},
+        {"blue": "F125W", "red": "F160W", "color_label": "F125W-F160W", "instrument": "WFC3_IR",   "description": "J-H CMD, standard near-IR color for stellar populations"},
+        {"blue": "F435W", "red": "F814W", "color_label": "F435W-F814W", "instrument": "ACS_WFC",   "description": "B-I CMD on ACS, classic filter pair for resolved stellar populations"},
+        {"blue": "F606W", "red": "F814W", "color_label": "F606W-F814W", "instrument": "ACS_WFC",   "description": "V-I CMD on ACS, most sensitive combination for faint stars"},
+        {"blue": "F555W", "red": "F814W", "color_label": "F555W-F814W", "instrument": "WFC3_UVIS", "description": "V-I CMD on WFC3, good for star clusters and nearby galaxies"}
+      ],
+      "note": "Color index = blue_filter_magnitude minus red_filter_magnitude. Y-axis is red filter magnitude, inverted (bright stars at top)."
+    },
+    "Instrument_Selection": {
+      "UV_200_400nm":     "Use WFC3_UVIS with F218W, F225W, F275W, F336W",
+      "Optical_400_900nm":"Use WFC3_UVIS or ACS_WFC",
+      "NearIR_900_1700nm":"Use WFC3_IR (requires F098M through F160W)",
+      "DeepField":        "WFC3_IR F160W is the standard H-band filter for deep field work",
+      "DustPenetration":  "WFC3_IR F125W+F160W for embedded star clusters",
+      "note": "WFC3_IR is the ONLY instrument for wavelengths > 1000 nm on modern HST"
+    }
+  }
+}
